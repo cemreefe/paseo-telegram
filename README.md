@@ -35,6 +35,15 @@ Paseo 0.18.1 does not expose native human-message queueing through its public SD
 
 Stock Paseo 0.18.1 also does not expose turn cancellation or changing an existing agent's provider/model through the public agent handle. `/stop` detects the optional `cancel()` addition at runtime, so the plugin works with or without it. This plugin does not fake provenance, archive an agent to simulate Stop, or import private host internals.
 
+### Optional: working turn cancellation
+
+`/stop` works by feature detection, not by a version check:
+
+- On stock Paseo 0.18.1, the agent handle has no `cancel()`. `/stop` replies that this build does not expose cancellation and points to Paseo. It does not archive the agent or guess.
+- On a Paseo build that carries the handle `cancel()` addition, `/stop` calls it and reports that a stop was requested. The plugin needs no rebuild or configuration change; the host supplies `PaseoApi` at runtime.
+
+The addition is proposed upstream in [getpaseo/paseo#11123](https://github.com/getpaseo/paseo/pull/11123). Until a release includes it, running a daemon built from that branch is enough for `/stop` to become live. Provider errors during a stop are reported as failures, never as success.
+
 Lifecycle hooks are live and best effort. Missed final-output events during downtime are not a durable daemon outbox. `/status` reconciles current pending permissions; `/last` retrieves the latest assistant text. Use Paseo to inspect older transcripts. Telegram delivery is not exactly-once: uncertain output attempts are not silently retried. Live previews are best effort and separate from final answers.
 
 Lists currently show the first 40 results; select a workspace to narrow the agent list. No Git push, workspace deletion, arbitrary file export, automatic topic deletion, or arbitrary shell command interface is included.
