@@ -74,6 +74,9 @@ export interface ControllerConfig {
   defaultProvider: string;
 }
 
+// Plain text with a bare URL: Telegram links it without a parse mode, so agent text stays unescaped.
+export const STOP_PROPOSAL_URL = "https://github.com/getpaseo/paseo/pull/11123";
+
 export class TelegramController {
   private draining = new Set<string>();
   constructor(
@@ -192,7 +195,7 @@ export class TelegramController {
           catch { await reply("Paseo could not stop this turn. Check the app; the turn may still be running."); return; }
           await reply(result === "canceled"
             ? `Stop requested for ${binding.agentId}. If no turn was running, nothing changed.`
-            : "This Paseo build does not expose turn cancellation to plugins. Stop the turn in Paseo; nothing was canceled here.");
+            : `This Paseo build does not expose turn cancellation to plugins. Stop the turn in Paseo; nothing was canceled here.\nUpstream proposal: ${STOP_PROPOSAL_URL}`);
           return;
         }
         case "steer": case "queue": case "interrupt":

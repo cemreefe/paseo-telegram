@@ -25,7 +25,7 @@ The SDK is provided to server handlers, not the entry setup function. After a pl
 - `/queue text`: persist send-after work bound to the agent selected when accepted.
 - `/queue_list`, `/drop id`: inspect queued work and remove a waiting message. After checking Paseo, `/forget id` clears an uncertain delivery record; it neither cancels nor resends the work.
 - `/unbind`: disconnect this chat/topic. Accepted queued messages retain their original destination.
-- `/stop`: stops the current turn when the running Paseo build exposes handle cancellation. On stock 0.18.1 it says so and sends you back to Paseo. Nothing is archived, and no success is claimed.
+- `/stop`: stops the current turn when the running Paseo build exposes handle cancellation. On stock 0.18.1 it says so, links the upstream proposal, and sends you back to Paseo. Nothing is archived, and no success is claimed.
 
 Plain messages use the configured mode; the default is queue. Images and documents are downloaded with a size limit and staged as private files. Voice transcription is not included. Structured questions and unsupported permission decisions remain in Paseo rather than being converted into ordinary prompts.
 

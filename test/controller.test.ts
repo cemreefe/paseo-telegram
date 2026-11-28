@@ -83,7 +83,8 @@ test("uncertain sends stay dispatching, never automatically replay", async () =>
 test("stop reports the public SDK limit without pretending to cancel", async () => {
   const f = fixture();
   await f.controller.handle(f.message("/stop"));
-  assert.ok(f.sent.some(text => text.includes("nothing was canceled")));
+  const message = f.sent.find(text => text.includes("nothing was canceled"));
+  assert.ok(message?.includes("https://github.com/getpaseo/paseo/pull/11123"));
   assert.equal(f.prompts.length, 0);
 });
 test("stop requests cancellation when the SDK build supports it", async () => {
